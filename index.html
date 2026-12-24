@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ahlam Nuru | Portfolio</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <nav>
+      <a class="brand" href="#home">Ahlam N.</a>
+      <div class="links">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+
+    <header id="home">
+      <p class="label">Wollo University | Web Design and Programming</p>
+      <h1>Hey, I am Ahlam Nuru.</h1>
+      <p class="tagline">
+        I am a software engineering student who enjoys turning ideas into clean,
+        simple web pages. I am also committed to developing my skills in web
+        development.
+      </p>
+      <p>
+        <a class="button" href="#projects">See my projects</a>
+        <a class="button outline" href="#contact">Contact me</a>
+      </p>
+    </header>
+
+    <main>
+      <section id="about">
+        <h2>About Me</h2>
+        <div class="about-grid">
+          <figure>
+            <img
+              src="images/profile.jpg"
+              alt="Portrait of Ahlam Nuru"
+              width="220"
+              height="220"
+            />
+            <figcaption>Ahlam Nuru</figcaption>
+          </figure>
+          <div class="about-text">
+            <p>
+              I study software engineering at Wollo University in Kiot campus,
+              Ethiopia.
+            </p>
+            <p>
+              This website is my project for the Web Design and Programming
+              course. I like making pages that are clear, tidy and easy to use
+              on any screen.
+            </p>
+            <h3>Tools I use</h3>
+            <marquee direction="left" scrollamount="4">
+              <span class="tag">HTML5</span>
+              <span class="tag">CSS3</span>
+              <span class="tag">VS Code</span>
+              <span class="tag">Git</span>
+              <span class="tag">GitHub</span>
+            </marquee>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects">
+        <h2>Projects</h2>
+        <div class="projects-grid">
+          <article>
+            <h3>QR Code Component</h3>
+            <p>
+              A small card that shows a QR code with a short title and text,
+              built to practice careful layout.
+            </p>
+            <p><span class="tag">HTML</span> <span class="tag">CSS</span></p>
+            <a
+              href="https://github.com/ahlamnuru/qr-code-component"
+              target="_blank"
+              rel="noopener"
+              >View project</a
+            >
+            <a
+              href="https://qr-code-component-seven-drab.vercel.app/"
+              target="_blank"
+              rel="noopener"
+              >Live View</a
+            >
+          </article>
+          <article>
+            <h3>Blog Preview Card</h3>
+            <p>
+              A blog preview card with an image, a category label, a title, a
+              short description and an author.
+            </p>
+            <p><span class="tag">HTML</span> <span class="tag">CSS</span></p>
+            <a
+              href="https://github.com/ahlamnuru/Blog-preview-card"
+              target="_blank"
+              rel="noopener"
+              >View project</a
+            >
+            <a
+              href="https://blog-preview-card-rust-sigma.vercel.app/"
+              target="_blank"
+              rel="noopener"
+              >Live View</a
+            >
+          </article>
+        </div>
+      </section>
+
+      <section id="education">
+        <h2>Education</h2>
+        <dl>
+          <dt>BSc in Software Engineering</dt>
+          <dd>Wollo University,Kiot campus</dd>
+          <dt>Web-Development self-learning</dt>
+          <dd>Self-taught through online resources and practice</dd>
+        </dl>
+      </section>
+
+      <section id="contact">
+        <h2>Contact Me</h2>
+        <p>Have a question or an idea? Send me a message.</p>
+        <form action="/contact" method="post">
+          <p>
+            <label for="name">Full name</label>
+            <input
+              type="text"
+              id="name"
+              name="fullName"
+              placeholder="Enter your full name"
+              required
+            />
+          </p>
+          <p>
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required />
+          </p>
+          <p>
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" required></textarea>
+          </p>
+          <button type="submit">Send message</button>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <p>Copyright© 2026 Ahlam Nuru</p>
+    </footer>
+  </body>
+</html>
