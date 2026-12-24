@@ -25,6 +25,7 @@ This is my personal portfolio website, which I created for my Web Design and Pro
 - Moving skills section using the HTML marquee element
 - Project cards with GitHub and live preview links
 - Contact form
+
 ## Projects
 
 1. [QR Code Component](https://github.com/ahlamnuru/qr-code-component) | [Live View](https://qr-code-component-seven-drab.vercel.app/)
