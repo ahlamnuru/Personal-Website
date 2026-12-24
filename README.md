@@ -25,4 +25,23 @@ This is my personal portfolio website, which I created for my Web Design and Pro
 - Moving skills section using the HTML marquee element
 - Project cards with GitHub and live preview links
 - Contact form
+## Projects
 
+1. [QR Code Component](https://github.com/ahlamnuru/qr-code-component) | [Live View](https://qr-code-component-seven-drab.vercel.app/)
+2. [Blog Preview Card](https://github.com/ahlamnuru/Blog-preview-card) | [Live View](https://blog-preview-card-rust-sigma.vercel.app/)
+
+## Running the Project
+
+1. Download or clone this repository.
+2. Open the project folder in VS Code.
+3. Open `index.html` in your browser (or use Live Server).
+
+## What I Learned
+
+While working on this project, I practiced writing HTML, styling with CSS, using Flexbox and Grid, creating forms, and making a website responsive with media queries.
+
+---
+
+Made by Ahlam Nuru
+
+Wollo University | Software Engineering
