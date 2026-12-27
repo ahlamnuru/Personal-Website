@@ -39,10 +39,12 @@ img {
 }
 
 nav {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "brand actions"
+    "links links";
   align-items: center;
-  gap: 8px;
   padding: 12px 16px;
   background-color: #ffffff;
   border-bottom: 1px solid #e1e8e6;
@@ -51,6 +53,7 @@ nav {
 }
 
 .brand {
+  grid-area: brand;
   font-family: Georgia, serif;
   font-size: 1.4rem;
   font-weight: bold;
@@ -58,9 +61,22 @@ nav {
   color: #202124;
 }
 
-.links {
+.nav-actions {
+  grid-area: actions;
   display: flex;
-  gap: 18px;
+  gap: 8px;
+}
+
+.links {
+  grid-area: links;
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 12px;
+}
+
+.links.open {
+  display: flex;
 }
 
 .links a {
@@ -193,18 +209,22 @@ figcaption {
   border-radius: 20px;
 }
 
-marquee {
+#toolsRow {
   background-color: #e4f1ee;
   padding: 12px;
+  margin: 0;
   border: 1px solid #cde2dd;
   border-radius: 12px;
 }
 
-marquee .tag {
+#toolsRow .tag {
   background-color: #ffffff;
-  color: #176d68;
-  margin: 0 8px;
-  padding: 5px 14px;
+  margin: 4px;
+}
+
+#projectCount {
+  color: #737b83;
+  margin-top: 0;
 }
 
 .projects-grid {
@@ -327,9 +347,21 @@ footer p {
 
 @media screen and (min-width: 600px) {
   nav {
-    flex-direction: row;
-    justify-content: space-between;
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas: "brand links actions";
     padding: 16px 30px;
+  }
+
+  .links {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 18px;
+    padding-top: 0;
+  }
+
+  .menu-button {
+    display: none;
   }
 
   header {
@@ -391,10 +423,55 @@ footer p {
   padding: 6px 14px;
   font-size: 0.85rem;
   font-weight: bold;
-  color: #09090b;
+  color: #177e78;
   background-color: #ffffff;
-  border: 1px solid #09090b;
+  border: 1px solid #c9d8d5;
   border-radius: 20px;
+}
+
+.icon-button:hover {
+  background-color: #e6f1ef;
+}
+
+.error-text {
+  display: block;
+  min-height: 1.4em;
+  margin-top: 4px;
+  font-size: 0.85rem;
+  color: #b42318;
+}
+
+.counter {
+  display: block;
+  font-size: 0.8rem;
+  color: #737b83;
+}
+
+input.invalid,
+textarea.invalid {
+  border-color: #b42318;
+}
+
+#formFeedback {
+  margin: 16px 0 0;
+}
+
+#formFeedback.success,
+#formFeedback.failure {
+  padding: 12px 16px;
+  border-radius: 8px;
+}
+
+#formFeedback.success {
+  color: #0f5132;
+  background-color: #d1e7dd;
+  border: 1px solid #badbcc;
+}
+
+#formFeedback.failure {
+  color: #842029;
+  background-color: #f8d7da;
+  border: 1px solid #f5c2c7;
 }
 
 body.dark {
@@ -406,4 +483,206 @@ body.dark h1,
 body.dark h2,
 body.dark h3 {
   color: #fafafa;
+}
+
+body.dark h2 {
+  border-left-color: #2dd4bf;
+}
+
+body.dark a {
+  color: #2dd4bf;
+}
+
+body.dark a:hover {
+  color: #5eead4;
+}
+
+body.dark nav {
+  background-color: #111113;
+  border-bottom-color: #27272a;
+}
+
+body.dark .brand {
+  color: #fafafa;
+}
+
+body.dark .links a {
+  color: #a1a1aa;
+}
+
+body.dark .links a:hover {
+  color: #2dd4bf;
+}
+
+body.dark header {
+  background-color: #0f0f12;
+  background-image: linear-gradient(135deg, #12201f, #09090b);
+  border-bottom-color: #27272a;
+}
+
+body.dark header h1,
+body.dark .label {
+  color: #2dd4bf;
+}
+
+body.dark .tagline {
+  color: #a1a1aa;
+}
+
+body.dark .button {
+  color: #09090b;
+  background-color: #2dd4bf;
+  border-color: #2dd4bf;
+}
+
+body.dark .button:hover {
+  background-color: #5eead4;
+  border-color: #5eead4;
+  color: #09090b;
+}
+
+body.dark .outline {
+  color: #2dd4bf;
+  background-color: transparent;
+  border-color: #3f3f46;
+}
+
+body.dark .outline:hover {
+  color: #5eead4;
+  background-color: #18181b;
+  border-color: #2dd4bf;
+}
+
+body.dark .tag {
+  color: #5eead4;
+  background-color: #18181b;
+  border-color: #27272a;
+}
+
+body.dark #toolsRow {
+  background-color: #111113;
+  border-color: #27272a;
+}
+
+body.dark #toolsRow .tag {
+  background-color: #18181b;
+}
+
+body.dark figure img {
+  background-color: #18181b;
+  border-color: #27272a;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+}
+
+body.dark figcaption {
+  color: #fafafa;
+}
+
+body.dark article {
+  background-color: #111113;
+  border-color: #27272a;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+body.dark article:hover {
+  border-color: #2dd4bf;
+}
+
+body.dark article h3 {
+  color: #5eead4;
+}
+
+body.dark article a {
+  color: #2dd4bf;
+  border-color: #2dd4bf;
+}
+
+body.dark article a:hover {
+  color: #09090b;
+  background-color: #2dd4bf;
+}
+
+body.dark #projectCount,
+body.dark .counter {
+  color: #a1a1aa;
+}
+
+body.dark dl {
+  border-left-color: #3f3f46;
+}
+
+body.dark dt {
+  color: #5eead4;
+}
+
+body.dark dd {
+  color: #a1a1aa;
+}
+
+body.dark form {
+  background-color: #111113;
+  border-color: #27272a;
+}
+
+body.dark label {
+  color: #fafafa;
+}
+
+body.dark input[type="text"],
+body.dark input[type="email"],
+body.dark textarea {
+  color: #fafafa;
+  background-color: #09090b;
+  border-color: #3f3f46;
+}
+
+body.dark input.invalid,
+body.dark textarea.invalid {
+  border-color: #f87171;
+}
+
+body.dark input:focus,
+body.dark textarea:focus {
+  outline-color: #2dd4bf;
+}
+
+body.dark button {
+  color: #09090b;
+  background-color: #2dd4bf;
+}
+
+body.dark button:hover {
+  background-color: #5eead4;
+}
+
+body.dark .icon-button {
+  color: #2dd4bf;
+  background-color: #18181b;
+  border-color: #3f3f46;
+}
+
+body.dark .icon-button:hover {
+  background-color: #27272a;
+}
+
+body.dark .error-text {
+  color: #f87171;
+}
+
+body.dark #formFeedback.success {
+  color: #86efac;
+  background-color: #052e16;
+  border-color: #166534;
+}
+
+body.dark #formFeedback.failure {
+  color: #fca5a5;
+  background-color: #450a0a;
+  border-color: #991b1b;
+}
+
+body.dark footer {
+  color: #a1a1aa;
+  background-color: #111113;
+  border-top-color: #27272a;
 }
