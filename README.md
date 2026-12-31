@@ -18,6 +18,7 @@ This is my personal portfolio website, which I created for my Web Design and Pro
 - CSS3
 - js
 - Php
+- database
 
 ## Features
 
